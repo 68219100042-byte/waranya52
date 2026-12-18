@@ -9,9 +9,9 @@ st.set_page_config(
 
 #กำหนดราคาตั๋ว
 prices = {
-    "StandardVillad":1500 บาท ,
-    "Deluxe Pool View":2800 บาท ,
-    "Luxury Private Pool Villa":4500 บาท
+    "StandardVillad":1500,
+    "Deluxe Pool View":2800 ,
+    "Luxury Private Pool Villa":4500
 }
 
 #แสดงหัวข้อเว็บไซต์
