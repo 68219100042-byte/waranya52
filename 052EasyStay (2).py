@@ -7,7 +7,7 @@ st.set_page_config(
     page_icon="🏨🛏️"
 )
 
-#กำหนดราคาตั๋ว
+#กำหนดราคาคีย์การ์ด
 prices = {
     "StandardVillad":1500,
     "Deluxe Pool View":2800 ,
@@ -16,12 +16,12 @@ prices = {
 
 #แสดงหัวข้อเว็บไซต์
 st.title("🏨🛏️EasyStay")
-st.write("ระบบจำหน่ายตั๋วออนไลน์")
+st.write("ระบบจำหน่ายคีย์การ์ดออนไลน์")
 
 st.divider()
 
-#แสดงประเภทตั๋ว
-st.subheader("ประเภทตั๋ว")
+#แสดงประเภทคีย์การ์ด
+st.subheader("ประเภทคีย์การ์ด")
 col1, col2, col3 = st.columns(3)
 with col1:
   st.info("Standard Villad")
@@ -41,21 +41,21 @@ st.divider()
 st.subheader("แบบฟอร์มสั่งซื้อ")
 name = st.text_input("ชื่อผู้ซื้อ")
 ticket = st.selectbox(
-    "เลือกประเภทตั๋ว",
+    "เลือกประเภทคีย์การ์ด",
     ["Standard Villad","Deluxe Pool View","Luxury Private Pool Villa"]
 )
 quantity = st.number_input(
-    "จำนวนตั๋ว",
+    "จำนวนคีย์การ์ด",
     min_value =1,
     max_value =10,
     value =1
 )
 
-#คำนวณราคาตั๋ว
+#คำนวณราคาคีย์การ์ด
 price = prices[ticket]
 total = price * quantity
 
-st.write("ราคาต่อตั๋ว: ",price,"บาท")
+st.write("ราคาต่อคีย์การ์ด: ",price,"บาท")
 st.write("จำนวน: ",quantity,"ใบ")
 st.subheader(f"ยอดรวม{total:,}บาท")
 st.divider()
@@ -69,9 +69,9 @@ if st.button("ยืนยันการสั่งซื้อ"):
     st.subheader("สรุปคำสั่งซื้อ")
 
     st.write("ชื่อผู้ซื้อ:",name)
-    st.write("ประเภทตั๋ว:",ticket)
+    st.write("ประเภทคีย์การ์ด:",ticket)
     st.write("จำนวน:",quantity,"ใบ")
-    st.write("ราคาต่อตั๋ว:",price,"บาท")
+    st.write("ราคาต่อคีย์การ์ด:",price,"บาท")
 
     st.success(f"ยอดชำระ{total:,}บาท")
 st.caption("EasyStay")
